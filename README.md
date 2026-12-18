@@ -8,7 +8,7 @@ Research instrument candidate for the **HEARTLAND Protocol** (Heart failure Evid
 
 ## Site rehearsal for the implementation toolkit
 
-**Toolkit v3.5.0-rc.1 · Pending clinical review · Synthetic use only.** Compare a fictional shift with [the exercise guide](docs/site_coverage.md) and [eight example tasks](examples/site-coverage-example.csv). Two observers review the same evidence independently. Only one consultation is accepted. The appointment, transport and backup coverage need separate decisions. Keep this discussion sheet outside REDCap.
+**Toolkit v3.5.0-rc.1 · Synthetic use only.** Compare a fictional shift with [the exercise guide](docs/site_coverage.md) and [eight example tasks](examples/site-coverage-example.csv). Two observers review the same evidence independently. Only one consultation is accepted. The appointment, transport and backup coverage need separate decisions. Keep this discussion sheet outside REDCap.
 
 The published toolkit v3.4.1 remains separate. The research instrument retains its v1.0.2 archive and historical v3.3 references. The original dictionary, XML, PDF and library package are unchanged. The newer exercise adds no form or calculated field. A site profile cannot establish a patient's risk band or determine treatment.
 

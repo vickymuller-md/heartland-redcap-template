@@ -1,6 +1,6 @@
 # Rehearsing a referral between two sites
 
-**Implementation toolkit v3.5.0-rc.1 · Pending clinical review · Synthetic exercise only**
+**Implementation toolkit v3.5.0-rc.1 · Synthetic exercise only**
 
 The [example CSV](../examples/site-coverage-example.csv) is a discussion sheet for two observers. Open it separately from the REDCap research project. It has no patient key and adds no form to template v1.0.2. Do not upload it as a data dictionary, sample record or repeating form. The published toolkit v3.4.1 and instrument archive keep their own versions.
 
