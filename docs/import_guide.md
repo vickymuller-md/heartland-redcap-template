@@ -13,6 +13,12 @@ import reports and a record of exact source versions. Software test success is n
 
 ---
 
+## Start with a tabletop exercise
+
+Use the [site rehearsal](site_coverage.md) before discussing an import. Keep `examples/site-coverage-example.csv` outside REDCap. The exercise captures evidence by task and shift. The existing `facility_tier` field stores a single profile and cannot represent that evidence. Leave a missing determination unresolved. Never substitute Tier 1, a geographic classification or the patient risk band.
+
+The combination-product example in `gdmt_arni_acei_arb_target` requires clinical review of component, units and dose frequency. Keep historical `gdmt_init_tier` choices separate from clinical indications. Do not use sample entries or codebook examples as dosing instructions.
+
 ## Before you start
 
 | Requirement | Notes |
@@ -45,7 +51,7 @@ The source intends these 5 forms; actual imported structure must be checked rath
 ### Troubleshooting Path A
 
 - **"Variable name exceeds 26 chars":** check the row where it errors; rename carefully (keep leading prefix). This template ships with all names ≤25 chars.
-- **Calc field parse error:** copy the formula shown in `variable_definitions.md` exactly; watch for smart-quote pasting.
+- **Calc field parse error:** preserve the error and compare the source CSV calculation and field annotations with the test instance. Do not substitute formulas from the prose codebook.
 - **Branching logic parse error:** REDCap expects `[field] = "1"` (with double quotes). If your CSV was opened in Excel and re-saved, smart quotes may have been introduced — re-download from GitHub.
 
 ---

@@ -6,11 +6,18 @@
 
 Research instrument candidate for the **HEARTLAND Protocol** (Heart failure Evidence-based Access in Rural Treatment, Linking Advanced Network Delivery). Local generation tests do not establish clinical validity or compatibility with an institution's REDCap installation.
 
+## Site rehearsal for the implementation toolkit
+
+**Toolkit v3.5.0-rc.1 · Pending clinical review · Synthetic use only.** Compare a fictional shift with [the exercise guide](docs/site_coverage.md) and [eight example tasks](examples/site-coverage-example.csv). Two observers review the same evidence independently. Only one consultation is accepted. The appointment, transport and backup coverage need separate decisions. Keep this discussion sheet outside REDCap.
+
+The published toolkit v3.4.1 remains separate. The research instrument retains its v1.0.2 archive and historical v3.3 references. The original dictionary, XML, PDF and library package are unchanged. The newer exercise adds no form or calculated field. A site profile cannot establish a patient's risk band or determine treatment.
+
 ## Local candidate hold — 24 September 2026
 
 The CSV-to-XML converter now preserves both validation bounds when both are supplied. The regression
 suite checks all 75 dictionary fields, including 28 with minimum and maximum, without changing the CSV.
 Run `python3 -m unittest discover -s tests -v` to reproduce those serialization checks.
+With sibling site checkouts present, the suite also compares eight tasks across the JSON and CSV exercises.
 The converter also no longer invents `SignificantDigits=0` from a minimum bound. Numeric precision
 and values such as 4.5, 150.5 and 12.5 still require an actual import/export round-trip in the target instance.
 
@@ -21,21 +28,23 @@ the candidate as a clinically approved instrument. No target REDCap import, calc
 branching behavior or cross-format equivalence has been verified in this update. Use only an
 authorized nonproduction synthetic test project once the candidate and import procedure are agreed.
 
+Also hold the combination-product dose example in `gdmt_arni_acei_arb_target` for clinical review of units, component and frequency. Preserve historical strategy labels in `gdmt_init_tier` as metadata. A facility tier does not determine therapy. Do not use source examples as dosing guidance.
+
 ## What's included
 
 - **Data Dictionary CSV** — 75 fields across 5 forms (enrollment, baseline, GDMT status, monthly follow-up, 12-month outcomes)
 - **REDCap XML instrument** — ODM-style alternative; range regeneration and target import/parity gates remain open
-- **Synthetic sample data** — 20 patients × 12-month follow-ups (no PHI)
+- **Synthetic sample data** — 20 fictional identifiers, with partial repeating rows in the checked-in example
 - **Codebook PDF** — human-readable variable reference
 - **Import guide** — draft rehearsal instructions; version compatibility and menus require target-instance verification
-- **Suggested validation study protocol** — n=150 reference design, STROBE-aligned
+- **Suggested validation study protocol** — historical study concept with open design questions
 - **REDCap Shared Library package** — scored and unscored standalone HEARTLAND Risk Assessment instruments prepared to REDLOC coding guidance
 
 ## Synthetic test preparation (import validation still required)
 
-1. Clone or download this repository.
-2. In your REDCap instance, create a new empty project.
-3. Review the source/ESSI hold above before any test upload. Do not infer clinical approval from a successful upload.
+1. Review the source holds above and complete the tabletop exercise without a REDCap upload.
+2. Confirm authorization, target version, source checksums and the test procedure with the administrator.
+3. Use an empty nonproduction project designated only for synthetic tests.
 4. For an authorized import rehearsal, use `instruments/heartland_data_dictionary.csv` via *Data Dictionary → Upload* and preserve the import validation report.
 5. Verify the repeating instrument `monthly_followup` in the target instance.
 6. Dry-run `examples/sample_data.csv` in that isolated project; inspect errors and actual calculations. These steps have not been executed in this update.
@@ -77,13 +86,15 @@ redcap-template/
 │   ├── heartland_instrument.xml        <- ODM XML alternative
 │   └── heartland_codebook.pdf          <- human-readable codebook
 ├── docs/
+│   ├── site_coverage.md
 │   ├── import_guide.md
 │   ├── variable_definitions.md
 │   └── validation_study_protocol.md
 ├── library_submission/
 │   └── heartland_risk_assessment_v1.0.2/  <- REDLOC scored/unscored package
 ├── examples/
-│   └── sample_data.csv                 <- 20 synthetic patients
+│   ├── site-coverage-example.csv        <- standalone exercise only
+│   └── sample_data.csv                 <- synthetic record examples
 └── scripts/
     ├── csv_to_xml.py                   <- regenerate XML from CSV
     └── generate_sample_data.py         <- regenerate synthetic data

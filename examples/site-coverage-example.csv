@@ -1,0 +1,9 @@
+toolkit,exercise_id,site_code,shift,reviewer_role,domain,scope,coverage_state,evidence,primary_role,backup_role,accepted_at,review_owner,next_check
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Risk assessment,Check admission inputs,L,Drill A1,Local clinician,Covering clinician,,Clinical lead,Repeat with a missing input
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Medication review and access,Advise on one access issue,P,Acceptance A2,Hub consultant,Hub alternate,09:40,Local clinician,Confirm return and local action
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Monitoring,Review the paper log,L,Drill A3,Local nurse,Covering nurse,,Clinical lead,Repeat during an outage
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Discharge education,Rehearse eight teach-back domains,L,Drill A4,Local educator,Covering educator,,Education lead,Repeat with language support
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Follow-up,Arrange the next visit,U,Schedule requested A5,Local scheduler,Unverified,,Clinic lead,Verify a slot and backup
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Staffing,Cover a second absence,G,Rota gap A6,Roster lead,Unavailable,,Operations lead,Secure coverage and repeat
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Community support,Arrange a ride,U,Request sent A7,Local coordinator,Unverified,,Outreach lead,Check for explicit acceptance
+v3.5.0-rc.1,SYN-01,SIM-A,08:00-16:00 UTC,Observer A,Financial access,Check assistance options,L,Drill A8,Local navigator,Covering navigator,,Operations lead,Rehearse an unsuccessful request

@@ -2,16 +2,18 @@
 title: "HEARTLAND Protocol — REDCap Variable Definitions"
 subtitle: "Codebook for `heartland_data_dictionary.csv` (v1.0.2)"
 author: "Vicky Muller Ferreira, MD"
-date: "2026-08-27"
+date: "18 December 2026 · Working notes for the 27 August 2026 dictionary"
 ---
 
 # Overview
 
-This codebook documents every field in the HEARTLAND REDCap instrument template. For each field you will find: REDCap variable name, form, field type, units/range, clinical definition, and the HEARTLAND Protocol v3.3 reference.
+**Research dictionary under review.** The published v1.0.2 PDF remains historical. Use this guide only for synthetic field inspection. See [site coverage](site_coverage.md) for separate shift and handoff evidence. The CSV is authoritative for source labels and bounds. Clinical content and REDCap import behavior require independent review.
 
-Companion file: `instruments/heartland_data_dictionary.csv` — the machine-readable data dictionary that produces this codebook.
+These notes describe the five research forms and the fields that need review before any test import.
 
-Cutoffs and weighted points for the HEARTLAND Risk Score reproduce **Table 1 of Protocol v3.3** (*Cureus* 2026; DOI 10.7759/cureus.104817; current Zenodo deposit 10.5281/zenodo.19101219).
+Inspect the [source dictionary](../instruments/heartland_data_dictionary.csv) alongside these notes.
+
+The proposed cutoffs and weights reference the historical v3.3 toolkit. Verify each calculation in the designated synthetic test project before inferring equivalence.
 
 ---
 
@@ -24,7 +26,7 @@ Cutoffs and weighted points for the HEARTLAND Risk Score reproduce **Table 1 of 
 | `consent_date` | date | YYYY-MM-DD | Date of signed informed consent | Module 1 |
 | `facility_name` | text | free text (PHI if site is identifiable) | Enrolling facility | Module 2 |
 | `facility_cah` | yesno | Y / N | Designated Critical Access Hospital (CMS CAH program) | Module 2 |
-| `facility_tier` | radio | 1 / 2 / 3 | Implementation tier (Tier 1 Minimal, Tier 2 Standard, Tier 3 Advanced) | Protocol Table 2 |
+| `facility_tier` | radio | 1 / 2 / 3 | Single resource profile with historical labels. Keep task coverage separate. Missing evidence remains unresolved. | Protocol Table 2 |
 | `state` | text | 2-letter US state | Facility US state code | Module 2 |
 | `county_fips` | text | 5-digit | County FIPS code for geographic analysis | Module 2 |
 | `rural_urban` | radio | 1-4 | USDA Rural-Urban Commuting Area category collapsed to Metro / Micro / Small-town / Rural | Module 2 |
@@ -37,7 +39,7 @@ Cutoffs and weighted points for the HEARTLAND Risk Score reproduce **Table 1 of 
 
 # Form 2 — Baseline Assessment (`baseline`)
 
-This form captures the **10 HEARTLAND Risk Variables** (Protocol v3.3 Table 1). The risk score is **0-18 points weighted** (not a simple binary sum). Three tiers drive monitoring intensity: Low 0-4, Moderate 5-8, High ≥9.
+This form captures the **10 HEARTLAND Risk Variables** (Protocol v3.3 Table 1). The risk score is **0-18 points weighted** (not a simple binary sum). The proposed risk bands are low 0–4, moderate 5–8 and high ≥9. They do not determine site capacity. Test incomplete inputs separately and withhold interpretation when required inputs are missing.
 
 ## Risk variables (10)
 
@@ -64,7 +66,7 @@ This form captures the **10 HEARTLAND Risk Variables** (Protocol v3.3 Table 1). 
 | Variable | Definition |
 |-|-|
 | `bl_lvef_category` | HFrEF (≤40%) / HFmrEF (41-49%) / HFpEF (≥50%) — drives GDMT branching |
-| `bl_enrichd_score` | Optional 7-item ENRICHD Social Support Scale total (range 7-35); ≤19 suggests limited support (Mitchell et al., 2003) |
+| `bl_enrichd_score` | Optional ESSI field on hold. The CSV validation bounds are 8–40 and its note refers to 7–35. Do not infer a cutoff or derive the separate social support response. |
 | `bl_pro_consent` | Gate for KCCQ-12 fields on monthly follow-up and outcomes forms |
 
 ---
@@ -74,24 +76,24 @@ This form captures the **10 HEARTLAND Risk Variables** (Protocol v3.3 Table 1). 
 Captures current heart-failure guideline-directed medical therapy. For HFrEF, the four foundational classes (Protocol Module 4): RAS inhibitor (preferably ARNI), beta-blocker, MRA, SGLT2 inhibitor. HFpEF-specific fields branch on `bl_lvef_category = HFpEF`.
 
 ## RAS inhibitor (`gdmt_arni_acei_arb_*`)
-Drug (ARNI / ACEi / ARB), total daily dose (mg), site-specified target (protocol default sacubitril/valsartan 97/103 BID = 200 mg/day), start date. Fields suppressed when drug = `None`.
+Drug, total daily dose, target field and start date. Check branching for a selection of None or a missing answer. Hold the combination-product example in `gdmt_arni_acei_arb_target` until reviewers resolve component, units and frequency.
 
 ## Beta-blocker (`gdmt_bb_*`)
-Carvedilol, metoprolol succinate, or bisoprolol. Protocol target: carvedilol 25 mg BID (50 mg BID if >85 kg).
+Drug, total daily dose, target field and start date. Historical examples are research metadata.
 
 ## MRA (`gdmt_mra_*`)
-Spironolactone, eplerenone, or finerenone. Finerenone indicated for HFpEF with CKD (FINEARTS-HF). Target dose spironolactone 25-50 mg/day.
+Drug, total daily dose, target field and start date. The selection list does not establish clinical eligibility.
 
 ## SGLT2 inhibitor (`gdmt_sglt2_*`)
-Dapagliflozin 10 mg or empagliflozin 10 mg (no titration). Safety gate: eGFR >20.
+Drug, daily dose and start date. No target field is present for this class.
 
 ## HFpEF-specific
-- `gdmt_hfpef_glp1`: GLP-1 RA (e.g., semaglutide) — STEP-HFpEF indication if BMI ≥30 (HFpEF only).
+- `gdmt_hfpef_glp1`: GLP-1 RA prescription indicator. Test the LVEF category branch independently.
 
 ## Summary
 - `gdmt_classes_count` (calc, 0-4): number of the four HFrEF classes currently prescribed (non-zero drug selected).
-- `gdmt_generic_bridge`: Y if patient is on the $4 generic bridge (ACE-I + BB + spironolactone) while pursuing optimal agents.
-- `gdmt_init_tier`: site's initiation strategy — Tier 1 (≥2 classes before discharge, prioritize SGLT2i + BB), Tier 2 (all tolerated, uptitrate 2-4 wk), Tier 3 (rapid-sequence per STRONG-HF).
+- `gdmt_generic_bridge`: historical yes/no generic bridge indicator. Verify access separately.
+- `gdmt_init_tier`: historical strategy labels only. Do not map from `facility_tier`, prescribe by resource profile or use a class count to establish adequacy.
 
 ---
 
@@ -102,13 +104,13 @@ Dapagliflozin 10 mg or empagliflozin 10 mg (no titration). Safety gate: eGFR >20
 |-|-|
 | `mo_event_number` | 1-12 — month number |
 | `mo_date` | Visit / contact date |
-| `mo_track` | A (digital: Bluetooth + app) vs B (analog: paper diary + phone). Assigned at enrollment; can switch. |
+| `mo_track` | A (digital) or B (paper and phone) for this monthly record. The field alone cannot show contact, agreement or backup coverage. |
 
 ## Vitals (all tracks)
 `mo_weight_lb` (50-600), `mo_sbp` (60-250), `mo_dbp` (30-150), `mo_hr` (30-200), `mo_spo2` (50-100).
 
 ## Labs (optional — "if available")
-`mo_egfr`, `mo_k` (K⁺ mEq/L), `mo_bnp` — quarterly if available. Labs are not required for protocol adherence.
+`mo_egfr`, `mo_k` (K⁺ mEq/L), `mo_bnp` are optional research fields. Missing entries do not establish normal results or remove clinical monitoring requirements.
 
 ## GDMT & events
 - `mo_gdmt_change` (Y/N): any change this month (titration, discontinuation, new agent).
